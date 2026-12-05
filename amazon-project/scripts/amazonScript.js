@@ -1,4 +1,5 @@
-
+import { products } from '../data/products.js';
+import { addToCart, updateCartQuantity ,cart } from '../data/cart.js';
 let productsHTML = '';
 
 products.forEach(product => {
@@ -56,23 +57,12 @@ products.forEach(product => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+
 document.querySelectorAll('.js-product-add-to-cart-button').forEach((button, index) => {
   button.addEventListener('click', () => {
-    const product = products[index];
-
-    const matchedItem = cart.items.find((item) => item.id === product.id);
-
-    if (matchedItem) {
-      matchedItem.quantity += 1;
-    } else {
-      cart.addItem(product);
-    }
-
-    let cartQuantity = 0;
-    cart.items.forEach((item) => {   // <-- cart.items, not cart
-      cartQuantity += item.quantity;
-    });
-    document.querySelector('.js-cart-quantity').textContent = cartQuantity;
+    addToCart(index);
+    updateCartQuantity();
+    
   });
 });
 
