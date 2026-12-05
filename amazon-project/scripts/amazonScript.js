@@ -60,13 +60,20 @@ document.querySelectorAll('.js-product-add-to-cart-button').forEach((button, ind
   button.addEventListener('click', () => {
     const product = products[index];
 
-    // Look through the items inside the cart, not the cart itself
     const matchedItem = cart.items.find((item) => item.id === product.id);
 
     if (matchedItem) {
-      matchedItem.quantity += 1;      // already in cart, so increase quantity
+      matchedItem.quantity += 1;
     } else {
-      cart.addItem(product);          // not in cart, so add it once
+      cart.addItem(product);
     }
+
+    let cartQuantity = 0;
+    cart.items.forEach((item) => {   // <-- cart.items, not cart
+      cartQuantity += item.quantity;
+    });
+    document.querySelector('.js-cart-quantity').textContent = cartQuantity;
   });
 });
+
+
