@@ -1,6 +1,14 @@
  import { products } from './products.js';
- export const cart = {
-    items: [],
+
+ export let cart = {
+    items: [{
+    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    quantity: 2,
+  },{
+    id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    quantity: 1,
+  }
+],
     addItem(product) {
 
         this.items.push(product);
@@ -39,4 +47,12 @@
       cartQuantity += item.quantity;
     });
     document.querySelector('.js-cart-quantity').textContent = cartQuantity;
+  }
+
+  export function deleteCartItem(productId) {
+    const itemIndex = cart.items.findIndex((item) => item.id === productId);
+    if (itemIndex !== -1) {
+      cart.items.splice(itemIndex, 1);
+      updateCartQuantity();
+    }
   }
