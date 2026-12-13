@@ -1,7 +1,7 @@
  import { products } from './products.js';
 
  export let cart = {
-    items: [{
+    items: localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')).items : [{
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity: 2,
   },{
@@ -25,6 +25,9 @@
     }
 };      
 
+export function saveCartToLocalStorage() {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
 
  export function addToCart(index) {
   const product = products[index];
@@ -36,10 +39,11 @@
     } else {
       cart.addItem(product);
     }
-
-    
-
+    saveCartToLocalStorage();
 }
+
+
+
 
  export function updateCartQuantity() {
   let cartQuantity = 0;
@@ -47,6 +51,7 @@
       cartQuantity += item.quantity;
     });
     document.querySelector('.js-cart-quantity').textContent = cartQuantity;
+    saveCartToLocalStorage();
   }
 
   export function deleteCartItem(productId) {
@@ -54,5 +59,6 @@
     if (itemIndex !== -1) {
       cart.items.splice(itemIndex, 1);
       updateCartQuantity();
+      saveCartToLocalStorage();
     }
   }
