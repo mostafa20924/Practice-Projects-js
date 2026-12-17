@@ -1,18 +1,24 @@
  import { products } from './products.js';
+ import { deliveryOptions } from './deliveryOptions.js';
 
  export let cart = {
     items: localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')).items : [{
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity: 2,
+    deliveryOptionId: deliveryOptions[0].id
   },{
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
     quantity: 1,
+    deliveryOptionId: deliveryOptions[1].id
   }
 ],
     addItem(product) {
 
         this.items.push(product);
         product.quantity = 1; // set quantity to 1 when adding a new product to the cart
+        product.deliveryOptionId = deliveryOptions[0].id; // set default delivery option to the first option when adding a new product to the cart
+        saveCartToLocalStorage();
+        updateCartQuantity();
         console.log(`Product added to cart: ${product.name}`);
         console.log(this.items);
 
@@ -59,6 +65,15 @@ export function saveCartToLocalStorage() {
     if (itemIndex !== -1) {
       cart.items.splice(itemIndex, 1);
       updateCartQuantity();
+      saveCartToLocalStorage();
+    }
+  }
+
+
+  export function updateDeliveryOption(productId, newDeliveryOptionId) {
+    const item = cart.items.find((item) => item.id === productId);
+    if (item) {
+      item.deliveryOptionId = newDeliveryOptionId;
       saveCartToLocalStorage();
     }
   }
