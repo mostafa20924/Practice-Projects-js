@@ -70,10 +70,12 @@ export function saveCartToLocalStorage() {
   }
 
 
-  export function updateDeliveryOption(productId, newDeliveryOptionId) {
-    const item = cart.items.find((item) => item.id === productId);
-    if (item) {
-      item.deliveryOptionId = newDeliveryOptionId;
-      saveCartToLocalStorage();
-    }
+ export function updateDeliveryOption(productId, newDeliveryOptionId) {
+  const item = cart.items.find((item) => String(item.id) === String(productId));
+  if (item) {
+    item.deliveryOptionId = String(newDeliveryOptionId);
+    saveCartToLocalStorage();
   }
+}
+
+  
