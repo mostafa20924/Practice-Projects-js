@@ -16,3 +16,8 @@ export const deliveryOptions = [
     }
 ];
 
+
+export function getDeliveryOptionById(deliveryOptionId) {
+    return deliveryOptions.find((option) => String(option.id) === String(deliveryOptionId)) || deliveryOptions[0];
+}
+
