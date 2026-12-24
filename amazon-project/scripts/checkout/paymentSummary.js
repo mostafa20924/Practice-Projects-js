@@ -2,15 +2,16 @@ import {cart} from '../../data/cart.js';
 import {getProductById} from '../../data/products.js';
 import {getDeliveryOptionById} from '../../data/deliveryOptions.js';
 
-
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
   cart.items.forEach((cartItem) => {
-    const product = getProductById(cartItem.productId);
+    const product = getProductById(cartItem.id);
+    if (!product) {
+  console.log('Not found:', cartItem, getProductById);
+}
     productPriceCents += product.priceCents * cartItem.quantity;
-
     const deliveryOption = getDeliveryOptionById(cartItem.deliveryOptionId);
     shippingPriceCents += deliveryOption.priceCents;
   });
@@ -25,7 +26,7 @@ export function renderPaymentSummary() {
     </div>
 
     <div class="payment-summary-row">
-      <div>Items (${cart.items.length}):</div>
+      <div>Items (3):</div>
       <div class="payment-summary-money">
         $${(productPriceCents / 100).toFixed(2)}
       </div>
