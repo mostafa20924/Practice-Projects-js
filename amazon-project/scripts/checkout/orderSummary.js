@@ -66,7 +66,7 @@ export function renderOrderSummary() {
             <div class="product-price">$${(product.priceCents / 100).toFixed(2)}</div>
             <div class="product-quantity">
               <span>
-                Quantity: <span class="quantity-label js-quantity-label">${item.quantity}</span>
+                Quantity: <span class="quantity-label js-quantity-label js-cart-quantity">${item.quantity}</span>
               </span>
               <span class="update-quantity-link link-primary">Update</span>
               <span class="delete-quantity-link link-primary js-delete-quantity-link"

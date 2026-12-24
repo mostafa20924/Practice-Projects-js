@@ -1,60 +1,69 @@
-import { cart } from '../../data/cart.js';
-import { products, getProductById } from '../../data/products.js';
-import { deliveryOptions, getDeliveryOptionById } from '../../data/deliveryOptions.js';
+import {cart} from '../../data/cart.js';
+import {getProductById} from '../../data/products.js';
+import {getDeliveryOptionById} from '../../data/deliveryOptions.js';
 
 
 export function renderPaymentSummary() {
-    cart.items.forEach((item) => {
-        const product = getProductById(item.id);
-        if (!product) return;
+  let productPriceCents = 0;
+  let shippingPriceCents = 0;
 
-        const itemTotal = (product.priceCents * item.quantity) / 100;
-        const deliveryOption = getDeliveryOptionById(item.deliveryOptionId); // Ensure the delivery option is retrieved, even if not used here
-        deliveryOption.priceCents = deliveryOption.priceCents || 0; // Default to 0 if undefined
+  cart.items.forEach((cartItem) => {
+    const product = getProductById(cartItem.productId);
+    productPriceCents += product.priceCents * cartItem.quantity;
 
-        const deliveryTotal = (deliveryOption.priceCents * item.quantity) / 100;
-        const taxCents = Math.round((itemTotal + deliveryTotal) * 0.1 * 100); // Assuming a 10% tax rate
-        const taxTotal = taxCents / 100;
-        const totalCost = itemTotal + deliveryTotal + taxTotal;
+    const deliveryOption = getDeliveryOptionById(cartItem.deliveryOptionId);
+    shippingPriceCents += deliveryOption.priceCents;
+  });
 
-        console.log(`Product: ${product.name}, Quantity: ${item.quantity}, Total: $${totalCost.toFixed(2)}`);
-    
+  const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
+  const taxCents = totalBeforeTaxCents * 0.1;
+  const totalCents = totalBeforeTaxCents + taxCents;
 
-    const paymentSummaryElement =`
-     <div class="payment-summary-title">
-            Order Summary
-          </div>
+  const paymentSummaryHTML = `
+    <div class="payment-summary-title">
+      Order Summary
+    </div>
 
-          <div class="payment-summary-row">
-            <div>Items (3):</div>
-            <div class="payment-summary-money">$${itemTotal.toFixed(2)}</div>
-          </div>
+    <div class="payment-summary-row">
+      <div>Items (${cart.items.length}):</div>
+      <div class="payment-summary-money">
+        $${(productPriceCents / 100).toFixed(2)}
+      </div>
+    </div>
 
-          <div class="payment-summary-row">
-            <div>Shipping &amp; handling:</div>
-            <div class="payment-summary-money">$${deliveryTotal.toFixed(2)}</div>
-          </div>
+    <div class="payment-summary-row">
+      <div>Shipping &amp; handling:</div>
+      <div class="payment-summary-money">
+        $${(shippingPriceCents / 100).toFixed(2)}
+      </div>
+    </div>
 
-          <div class="payment-summary-row subtotal-row">
-            <div>Total before tax:</div>
-            <div class="payment-summary-money">$${(itemTotal + deliveryTotal).toFixed(2)}</div>
-          </div>
+    <div class="payment-summary-row subtotal-row">
+      <div>Total before tax:</div>
+      <div class="payment-summary-money">
+        $${(totalBeforeTaxCents / 100).toFixed(2)}
+      </div>
+    </div>
 
-          <div class="payment-summary-row">
-            <div>Estimated tax (10%):</div>
-            <div class="payment-summary-money">$${taxTotal.toFixed(2)}</div>
-          </div>
+    <div class="payment-summary-row">
+      <div>Estimated tax (10%):</div>
+      <div class="payment-summary-money">
+        $${(taxCents / 100).toFixed(2)}
+      </div>
+    </div>
 
-          <div class="payment-summary-row total-row">
-            <div>Order total:</div>
-            <div class="payment-summary-money">$${totalCost.toFixed(2)}</div>
-          </div>
+    <div class="payment-summary-row total-row">
+      <div>Order total:</div>
+      <div class="payment-summary-money">
+        $${(totalCents / 100).toFixed(2)}
+      </div>
+    </div>
 
-          <button class="place-order-button button-primary">
-            Place your order
-          </button>
-`;
+    <button class="place-order-button button-primary">
+      Place your order
+    </button>
+  `;
 
-document.querySelector('.js-payment-summary').innerHTML = paymentSummaryElement;
-});
+  document.querySelector('.js-payment-summary')
+    .innerHTML = paymentSummaryHTML;
 }
