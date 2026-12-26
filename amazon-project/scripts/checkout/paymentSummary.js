@@ -14,7 +14,7 @@ export function renderPaymentSummary() {
     productPriceCents += product.priceCents * cartItem.quantity;
     const deliveryOption = getDeliveryOptionById(cartItem.deliveryOptionId);
     shippingPriceCents += deliveryOption.priceCents;
-  });
+   });
 
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
   const taxCents = totalBeforeTaxCents * 0.1;
@@ -67,4 +67,5 @@ export function renderPaymentSummary() {
 
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
+   
 }

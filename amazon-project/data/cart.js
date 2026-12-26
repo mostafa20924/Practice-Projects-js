@@ -1,5 +1,6 @@
  import { products } from './products.js';
  import { deliveryOptions } from './deliveryOptions.js';
+ import { renderPaymentSummary } from '../scripts/checkout/paymentSummary.js';
 
  export let cart = {
     items: localStorage.getItem('cart') ? JSON.parse(localStorage.getItem('cart')).items : [{
@@ -74,6 +75,7 @@ export function saveCartToLocalStorage() {
   const item = cart.items.find((item) => String(item.id) === String(productId));
   if (item) {
     item.deliveryOptionId = String(newDeliveryOptionId);
+    renderPaymentSummary(); // Update the payment summary after changing the delivery option
     saveCartToLocalStorage();
   }
 }
