@@ -2,6 +2,7 @@ import { cart, deleteCartItem, updateDeliveryOption } from '../../data/cart.js';
 import { products ,getProductById } from '../../data/products.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions  , getDeliveryOptionById} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 const today = dayjs();
 
@@ -98,6 +99,7 @@ export function renderOrderSummary() {
   document.querySelectorAll('.js-delete-quantity-link').forEach((link) => {
     link.addEventListener('click', () => {
       deleteCartItem(link.dataset.productId);
+      renderPaymentSummary();
       renderOrderSummary();
     });
   });
